@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xai-sac-airsim"
+version = "0.1.0"
+description = "SAC-based explainable UAV navigation in AirSim using Gymnasium and Stable-Baselines3."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "stable-baselines3>=2.7.0,<3.0",
+  "gymnasium>=1.2.1,<2.0",
+  "torch>=2.7.0",
+  "numpy>=1.26,<3.0",
+  "opencv-python>=4.9",
+  "PyYAML>=6.0",
+  "tensorboard>=2.16",
+  "tqdm>=4.66",
+  "rich>=13.7",
+  "PyQt5>=5.15",
+  "pyqtgraph>=0.13",
+]
+
+[project.optional-dependencies]
+airsim = [
+  # Do not list `airsim==1.8.1` here: its PyPI sdist imports numpy during
+  # build metadata generation but does not declare numpy as a build dependency.
+  # Install it manually after this project with:
+  #   python -m pip install --no-build-isolation airsim==1.8.1
+  "msgpack>=1.0,<2.0",
+  "msgpack-rpc-python==0.4.1",
+]
+xai = [
+  "ultralytics>=8.3.0",
+]
+
+[project.scripts]
+xai-sac-train = "xai_sac_airsim.train:main"
+xai-sac-eval = "xai_sac_airsim.evaluate:main"
+xai-sac-explain = "xai_sac_airsim.run_explain:main"
+
+[tool.setuptools.packages.find]
+include = ["xai_sac_airsim*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

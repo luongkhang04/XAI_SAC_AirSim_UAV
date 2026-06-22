@@ -1,0 +1,86 @@
+airsim:
+  ip: ""
+  vehicle_name: ""
+  camera_name: "0"
+  scene_camera_name: "0"
+  image_type: DepthPlanar
+  # multirotor uses AirSim SimpleFlight physics. pose is faster and works in ComputerVision mode.
+  control_mode: multirotor
+  pause_sim: true
+  depth_retry_count: 5
+  depth_scale: 1.0
+
+environment:
+  env_name: SimpleAvoid
+  start_position: [0.0, 0.0, 5.0]
+  start_random_yaw_rad: 6.283185307179586
+  goal_position: null
+  goal_distance: 50.0
+  goal_random_yaw_rad: 6.283185307179586
+  goal_z_offset_range: [-2.0, 2.0]
+  goal_sample_attempts: 100
+  goal_collision_check: true
+  goal_clearance_m: 0.0
+  workspace_x: [-70.0, 70.0]
+  workspace_y: [-70.0, 70.0]
+  workspace_z: [0.5, 50.0]
+  max_episode_steps: 400
+  accept_radius: 2.0
+  crash_distance: 1.5
+  max_depth_meters: 15.0
+  depth_image_width: 90
+  depth_image_height: 60
+  depth_grid_rows: 5
+  depth_grid_cols: 5
+  depth_horizontal_fov_deg: 90.0
+  obstacle_warning_distance: 10.0
+  state_z_norm_m: 5.0
+  seed: 0
+
+action:
+  dt: 0.1
+  v_xy_min: 0.5
+  v_xy_max: 5.0
+  v_z_max: 2.0
+  yaw_rate_max_deg: 30.0
+
+reward:
+  goal: 10.0
+  crash: -20.0
+  outside_workspace: -10.0
+  alpha_dist: 50.0
+  alpha_alt: 0.1
+  alpha_obs: 0.2
+  alpha_act: 0.1
+  alpha_yaw: 0.5
+  gamma_z: 5.0
+
+sac:
+  total_timesteps: 100000
+  learning_rate: 0.001
+  gamma: 0.99
+  learning_starts: 2000
+  buffer_size: 50000
+  batch_size: 512
+  train_freq: 100
+  gradient_steps: 100
+  net_arch: [64, 32, 16]
+  activation_fn: tanh
+  ent_coef: auto
+  seed: 0
+  checkpoint_freq: 10000
+
+explain:
+  window_size: 5
+  integrated_gradient_steps: 32
+  top_k_features: 3
+  baseline: zero
+  velocity_delta_threshold: 0.15
+  velocity_rapid_delta: 0.8
+  vertical_delta_threshold: 0.12
+  vertical_rapid_delta: 0.6
+  yaw_delta_threshold_rad: 0.06
+  yaw_rapid_delta_rad: 0.25
+  min_depth_feature_value: 0.01
+  # Deprecated and ignored by the live explanation runner; depth causes are reported as obstacle grid cells.
+  yolo_model: null
